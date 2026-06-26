@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tacter</title>
+  <meta name="description" content="Thank you for every match reviewed, every deck built, every mistake turned into a lesson. It's been an honor to climb with you.">
+  <meta property="og:title" content="Tacter">
+  <meta property="og:description" content="Thank you for every match reviewed, every deck built, every mistake turned into a lesson. It's been an honor to climb with you.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* Brand tokens — translated from apps/design-system/src/styles/libraries/shadcn.css */
+    :root {
+      --background:       #151719;
+      --foreground:       #ffffff;
+      --muted-foreground: #a4b3bf;
+      --primary:          #c79e57;
+      --border:           #2b2e32;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      background: var(--background);
+      color: var(--foreground);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100dvh;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    /* Faint gold radial glow at the top to add depth */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 300px;
+      background: radial-gradient(ellipse at center, rgba(199,158,87,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .logo {
+      width: 200px;
+      height: auto;
+    }
+
+    /* Thin gold separator */
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--primary);
+      opacity: 0.5;
+    }
+
+    .title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--foreground);
+      line-height: 1.3;
+    }
+
+    .message {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted-foreground);
+      line-height: 1.75;
+      max-width: 38ch;
+    }
+
+    .lang-switcher {
+      margin-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.25rem 0.5rem;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+      opacity: 0.5;
+      padding: 0.2rem 0.1rem;
+      transition: color 0.2s, opacity 0.2s;
+      line-height: 1;
+    }
+
+    .lang-btn:hover {
+      color: var(--foreground);
+      opacity: 0.8;
+    }
+
+    .lang-btn.active {
+      color: var(--primary);
+      opacity: 1;
+    }
+
+    /* Dot separators between lang buttons */
+    .lang-btn + .lang-btn::before {
+      content: '·';
+      margin-right: 0.5rem;
+      color: var(--border);
+      font-weight: 400;
+    }
+
+    @media (max-width: 480px) {
+      .logo { width: 160px; }
+      .title { font-size: 1.25rem; }
+      .message { font-size: 0.9375rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <!-- Tacter wordmark — inline SVG from apps/design-system/src/icons/tacter-text-logo.svg -->
+    <svg class="logo" viewBox="0 0 136 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Tacter">
+      <path fill-rule="evenodd" clip-rule="evenodd"
+        d="M12.7458 0V6.50847H25.4915V19.2542C29.0117 19.2542 32 16.2659 32 12.7458V0H12.7458ZM0 12.7458H6.50847V19.2542C2.91342 19.2542 0 16.3408 0 12.7458ZM19.2542 12.7458V32H12.7458V12.7458H19.2542ZM85.3994 24.4889C83.7354 24.4889 82.2953 24.1289 81.0794 23.4089C79.8793 22.6729 78.9514 21.6569 78.2953 20.3609C77.6553 19.0489 77.3354 17.5369 77.3354 15.8249C77.3354 14.0969 77.6553 12.5849 78.2953 11.2889C78.9514 9.97689 79.8793 8.95289 81.0794 8.21689C82.2953 7.48089 83.7354 7.11289 85.3994 7.11289C87.3994 7.11289 89.0313 7.60889 90.2953 8.60089C91.5593 9.57689 92.3594 10.9609 92.6954 12.7529H89.5274C89.3034 11.8089 88.8474 11.0649 88.1593 10.5209C87.4714 9.97689 86.5434 9.70489 85.3754 9.70489C84.3194 9.70489 83.4074 9.95289 82.6394 10.4489C81.8874 10.9289 81.3034 11.6329 80.8874 12.5609C80.4874 13.4729 80.2874 14.5609 80.2874 15.8249C80.2874 17.0889 80.4874 18.1769 80.8874 19.0889C81.3034 19.9849 81.8874 20.6809 82.6394 21.1769C83.4074 21.6569 84.3194 21.8969 85.3754 21.8969C86.5434 21.8969 87.4714 21.6489 88.1593 21.1529C88.8474 20.6409 89.3034 19.9369 89.5274 19.0409H92.6954C92.3754 20.7369 91.5754 22.0729 90.2953 23.0489C89.0313 24.0089 87.3994 24.4889 85.3994 24.4889ZM99.1911 9.72878V24.2008H102.047V9.72878H106.991V7.40078H94.2471V9.72878H99.1911ZM109.365 24.2008V7.40078H120.213V9.72878H112.245V14.5528H119.493V16.8328H112.245V21.8728H120.213V24.2008H109.365ZM123.24 24.2008V7.40078H129.264C130.592 7.40078 131.688 7.63278 132.552 8.09678C133.432 8.54478 134.08 9.15278 134.496 9.92078C134.928 10.6728 135.144 11.5288 135.144 12.4888C135.144 13.3848 134.936 14.2168 134.52 14.9848C134.104 15.7528 133.456 16.3688 132.576 16.8328C132.331 16.9621 132.066 17.0734 131.782 17.1667L135.288 24.2008H132L128.826 17.5288H126.12V24.2008H123.24ZM126.12 15.3928H129.072C130.144 15.3928 130.928 15.1368 131.424 14.6248C131.936 14.0968 132.192 13.4088 132.192 12.5608C132.192 11.7288 131.944 11.0648 131.448 10.5688C130.952 10.0568 130.16 9.80078 129.072 9.80078H126.12V15.3928ZM67.2253 7.40078L61.0812 24.2008H64.0813L65.4743 20.2408H72.1442L73.5373 24.2008H76.5853L70.4413 7.40078H67.2253ZM71.3421 17.9608L68.8092 10.7608L66.2764 17.9608H71.3421ZM53.8161 24.2008V9.72878H48.8721V7.40078H61.6161V9.72878H56.6721V24.2008H53.8161Z"
+        fill="#F1E9D6"/>
+    </svg>
+
+    <div class="divider" role="presentation"></div>
+
+    <h1 class="title" id="sunset-title"></h1>
+    <p class="message" id="sunset-message"></p>
+
+    <nav class="lang-switcher" aria-label="Language">
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+      <button class="lang-btn" data-lang="de">DE</button>
+      <button class="lang-btn" data-lang="fr">FR</button>
+      <button class="lang-btn" data-lang="pt">PT</button>
+      <button class="lang-btn" data-lang="pl">PL</button>
+      <button class="lang-btn" data-lang="tr">TR</button>
+      <button class="lang-btn" data-lang="vi">VI</button>
+    </nav>
+  </main>
+
+  <script>
+    const LOCALES = {
+      en: {
+        title: 'Tacter is shutting down',
+        message: 'Thank you for every match reviewed, every deck built, every mistake turned into a lesson. It’s been an honor to climb with you.'
+      },
+      es: {
+        title: 'Tacter está cerrando',
+        message: 'Gracias por cada partida analizada, cada mazo creado, cada error convertido en lección. Ha sido un honor subir contigo.'
+      },
+      de: {
+        title: 'Tacter stellt den Betrieb ein',
+        message: 'Vielen Dank für jede analysierte Partie, jedes gebaute Deck, jeden Fehler, der zu einer Lektion wurde. Es war eine Ehre, mit Ihnen zu climb.'
+      },
+      fr: {
+        title: 'Tacter ferme ses portes',
+        message: 'Merci pour chaque match analysé, chaque deck construit, chaque erreur transformée en leçon. Ce fut un honneur de grimper avec vous.'
+      },
+      pt: {
+        title: 'Tacter está encerrando',
+        message: 'Obrigado por cada partida analisada, cada deck montado, cada erro transformado em lição. Foi uma honra subir com você.'
+      },
+      pl: {
+        title: 'Tacter kończy działalność',
+        message: 'Dziękujemy za każdy przeanalizowany mecz, każdą zbudowaną talię, każdy błąd zamieniony w lekcję. To był zaszczyt wspinać się z tobą.'
+      },
+      tr: {
+        title: 'Tacter kapanıyor',
+        message: 'İncelenen her maç, kurulan her deck, derse dönüşen her hata için teşekkürler. Sizinle tırmanmak bir ayrıcalıktı.'
+      },
+      vi: {
+        title: 'Tacter đang đóng cửa',
+        message: 'Cảm ơn bạn vì mỗi trận đấu đã xem, mỗi bộ bài đã xây dựng, mỗi sai lầm đã trở thành bài học. Đã là một vinh dự được leo rank cùng bạn.'
+      }
+    };
+
+    const titleEl   = document.getElementById('sunset-title');
+    const messageEl = document.getElementById('sunset-message');
+    const buttons   = document.querySelectorAll('.lang-btn');
+
+    function applyLocale(code) {
+      const locale = LOCALES[code] || LOCALES.en;
+      const safeCode = LOCALES[code] ? code : 'en';
+      titleEl.textContent   = locale.title;
+      messageEl.textContent = locale.message;
+      document.documentElement.lang = safeCode;
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === safeCode));
+    }
+
+    buttons.forEach(btn => btn.addEventListener('click', () => applyLocale(btn.dataset.lang)));
+
+    // Auto-detect from browser language; fall back to 'en'
+    const detected = (navigator.language || '').slice(0, 2).toLowerCase();
+    applyLocale(detected);
+  </script>
+</body>
+</html>
