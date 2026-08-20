@@ -7,6 +7,7 @@ Static shutdown announcement page served at **[tacter.com](https://tacter.com)**
 | File | Purpose |
 |------|---------|
 | `index.html` | Single-page shutdown notice with auto-detected language and a manual switcher (EN / ES / DE / FR / PT / PL / TR / VI) |
+| `404.html` | Catches any unmatched `tacter.com/*` path and redirects to `/` |
 | `favicon.svg` | Brand favicon |
 | `CNAME` | Tells GitHub Pages to serve the site at `tacter.com` |
 
