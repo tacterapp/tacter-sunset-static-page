@@ -95,6 +95,11 @@
       max-width: 38ch;
     }
 
+    .note-link {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
     .lang-switcher {
       margin-top: 1rem;
       display: flex;
@@ -157,6 +162,7 @@
 
     <h1 class="title" id="sunset-title"></h1>
     <p class="message" id="sunset-message"></p>
+    <p class="message" id="sunset-note"></p>
 
     <nav class="lang-switcher" aria-label="Language">
       <button class="lang-btn" data-lang="en">EN</button>
@@ -174,40 +180,51 @@
     const LOCALES = {
       en: {
         title: 'Tacter is shutting down',
-        message: 'Thank you for every match reviewed, every deck built, every mistake turned into a lesson. It’s been an honor to climb with you.'
+        message: 'Thank you for every match reviewed, every deck built, every mistake turned into a lesson. It’s been an honor to climb with you.',
+        note: 'Read our note to you, thanks!'
       },
       es: {
         title: 'Tacter está cerrando',
-        message: 'Gracias por cada partida analizada, cada mazo creado, cada error convertido en lección. Ha sido un honor subir contigo.'
+        message: 'Gracias por cada partida analizada, cada mazo creado, cada error convertido en lección. Ha sido un honor subir contigo.',
+        note: 'Lee nuestra nota para ti, ¡gracias!'
       },
       de: {
         title: 'Tacter stellt den Betrieb ein',
-        message: 'Vielen Dank für jede analysierte Partie, jedes gebaute Deck, jeden Fehler, der zu einer Lektion wurde. Es war eine Ehre, mit Ihnen zu climb.'
+        message: 'Vielen Dank für jede analysierte Partie, jedes gebaute Deck, jeden Fehler, der zu einer Lektion wurde. Es war eine Ehre, mit Ihnen zu climb.',
+        note: 'Lies unsere Nachricht an dich, danke!'
       },
       fr: {
         title: 'Tacter ferme ses portes',
-        message: 'Merci pour chaque match analysé, chaque deck construit, chaque erreur transformée en leçon. Ce fut un honneur de grimper avec vous.'
+        message: 'Merci pour chaque match analysé, chaque deck construit, chaque erreur transformée en leçon. Ce fut un honneur de grimper avec vous.',
+        note: 'Lisez notre mot pour vous, merci !'
       },
       pt: {
         title: 'Tacter está encerrando',
-        message: 'Obrigado por cada partida analisada, cada deck montado, cada erro transformado em lição. Foi uma honra subir com você.'
+        message: 'Obrigado por cada partida analisada, cada deck montado, cada erro transformado em lição. Foi uma honra subir com você.',
+        note: 'Leia nossa nota para você, obrigado!'
       },
       pl: {
         title: 'Tacter kończy działalność',
-        message: 'Dziękujemy za każdy przeanalizowany mecz, każdą zbudowaną talię, każdy błąd zamieniony w lekcję. To był zaszczyt wspinać się z tobą.'
+        message: 'Dziękujemy za każdy przeanalizowany mecz, każdą zbudowaną talię, każdy błąd zamieniony w lekcję. To był zaszczyt wspinać się z tobą.',
+        note: 'Przeczytaj naszą wiadomość do ciebie, dziękujemy!'
       },
       tr: {
         title: 'Tacter kapanıyor',
-        message: 'İncelenen her maç, kurulan her deck, derse dönüşen her hata için teşekkürler. Sizinle tırmanmak bir ayrıcalıktı.'
+        message: 'İncelenen her maç, kurulan her deck, derse dönüşen her hata için teşekkürler. Sizinle tırmanmak bir ayrıcalıktı.',
+        note: 'Sana notumuzu oku, teşekkürler!'
       },
       vi: {
         title: 'Tacter đang đóng cửa',
-        message: 'Cảm ơn bạn vì mỗi trận đấu đã xem, mỗi bộ bài đã xây dựng, mỗi sai lầm đã trở thành bài học. Đã là một vinh dự được leo rank cùng bạn.'
+        message: 'Cảm ơn bạn vì mỗi trận đấu đã xem, mỗi bộ bài đã xây dựng, mỗi sai lầm đã trở thành bài học. Đã là một vinh dự được leo rank cùng bạn.',
+        note: 'Đọc lời nhắn của chúng tôi gửi đến bạn, cảm ơn!'
       }
     };
 
+    const NOTE_URL = 'https://vision.tacter.com/p/thank-you-and-goodbye';
+
     const titleEl   = document.getElementById('sunset-title');
     const messageEl = document.getElementById('sunset-message');
+    const noteEl    = document.getElementById('sunset-note');
     const buttons   = document.querySelectorAll('.lang-btn');
 
     function applyLocale(code) {
@@ -215,6 +232,7 @@
       const safeCode = LOCALES[code] ? code : 'en';
       titleEl.textContent   = locale.title;
       messageEl.textContent = locale.message;
+      noteEl.innerHTML = `<a class="note-link" href="${NOTE_URL}" target="_blank" rel="noopener noreferrer">${locale.note}</a>`;
       document.documentElement.lang = safeCode;
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.lang === safeCode));
     }
